@@ -1,9 +1,9 @@
 import {useEffect, useState} from "react";
-import {LANGUAGE_KEY, THEME_KEY, readPreference, savePreference} from "../utils/preferences.js";
+import {LANGUAGE_KEY, THEME_KEY, initialPreference, readPreference, savePreference} from "../utils/preferences.js";
 
 export function usePortfolioPreferences(settings) {
-  const [languageChoice, setLanguageChoice] = useState(() => readPreference(LANGUAGE_KEY));
-  const [themeChoice, setThemeChoice] = useState(() => readPreference(THEME_KEY));
+  const [languageChoice, setLanguageChoice] = useState(() => initialPreference(LANGUAGE_KEY));
+  const [themeChoice, setThemeChoice] = useState(() => initialPreference(THEME_KEY));
   // Keep the visitor's choice separate from defaults loaded from the dashboard.
   const lang = languageChoice ?? settings.defaultLanguage;
   const theme = themeChoice ?? settings.defaultTheme;
@@ -13,6 +13,7 @@ export function usePortfolioPreferences(settings) {
       if (!event.key || event.key === LANGUAGE_KEY) setLanguageChoice(readPreference(LANGUAGE_KEY));
       if (!event.key || event.key === THEME_KEY) setThemeChoice(readPreference(THEME_KEY));
     }
+    syncPreferences({key: null});
     window.addEventListener("storage", syncPreferences);
     return () => window.removeEventListener("storage", syncPreferences);
   }, []);

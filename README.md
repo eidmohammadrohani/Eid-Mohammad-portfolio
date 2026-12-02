@@ -85,19 +85,26 @@ For hosted deployment, the Worker expects an R2 `BUCKET` binding. Hosted dashboa
 
 ## GitHub Pages
 
-[The deployment workflow](.github/workflows/deploy-pages.yml) runs on pushes to `main` and can also be started manually in GitHub Actions. It uses Node.js 22, installs the lockfile dependencies, runs the tests, and builds with `VITE_BASE_PATH=/Eid-Mohammad-portfolio/` and `VITE_STATIC_SITE=true`. It publishes only `dist/client` to the repository's GitHub Pages environment.
+[The deployment workflow](.github/workflows/deploy-pages.yml) runs on pushes to `main` and can also be started manually in GitHub Actions. It uses Node.js 22, installs the lockfile dependencies, runs the tests, and builds with `VITE_BASE_PATH=/Eid-Mohammad-portfolio/`, `VITE_STATIC_SITE=true`, and `VITE_SITE_URL=https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/`. It publishes only `dist/client` to the repository's GitHub Pages environment.
 
 Set **Settings → Pages → Source** to **GitHub Actions** in the repository. The public site address is [eidmohammadrohani.github.io/Eid-Mohammad-portfolio/](https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/).
 
-Pages serves the public content from `src/defaults.json` and files in `public/`. Dashboard saves, `.data/` uploads, the authentication `.env`, the API, and `dist/server` are separate from this deployment. To publish a local edit, put the intended public content in `src/defaults.json`, copy any intended public images into `public/`, update their paths, and commit those source files. Keep private backups outside Git.
+Pages serves the public content from `src/defaults.json` and files in `public/`. Dashboard saves, `.data/` uploads, the authentication `.env`, the API, and `dist/server` are separate from this deployment. To publish a local edit, put the intended public content in `src/defaults.json`, copy any intended public images into `public/`, update their paths, then commit and push those source files to `main`. Saving in the dashboard alone does not update GitHub Pages. Keep private backups outside Git.
 
-The optional [.env.example](.env.example) documents the two public Vite settings. For local overrides, copy it to `.env.local`; the dashboard creates its own private `.env` during first-time setup. Every `VITE_*` setting is public browser configuration and must not contain a password or secret.
+The optional [.env.example](.env.example) documents the public Vite settings. For local overrides, copy it to `.env.local`; the dashboard creates its own private `.env` during first-time setup. Every `VITE_*` setting is public browser configuration and must not contain a password or secret.
+
+## Google Search
+
+Static builds include readable portfolio HTML and the English and Pashto name. With `VITE_SITE_URL` set, the build adds canonical metadata, `ProfilePage`/`Person` structured data, and [the public sitemap](https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/sitemap.xml). Update public names and biography in `src/defaults.json`; the build uses the same content for the page and metadata.
+
+For optional Google Search Console verification, sitemap submission and URL inspection, follow [the search setup steps](docs/SETUP.md#google-search-and-name-discoverability). Verification needs the tag supplied by your Google account; the project does not verify ownership or submit indexing requests automatically. Search appearance and ranking are not immediate or guaranteed. See [Google's indexing guidance](https://developers.google.com/search/help/crawling-index-faq).
 
 ## Project structure
 
 ```text
 src/
   main.jsx                      Entry point; lazy dashboard loading
+  entry-server.jsx              Static portfolio HTML rendering
   App.jsx                       Public page composition
   Admin.jsx                     Dashboard panel selection
   content.js                    Saved-content normalization
@@ -161,6 +168,8 @@ scripts/
   local-server.mjs              Local storage and password authentication
   setup.mjs                     Local password setup
   build.mjs                     Client and Worker build
+  static-page.mjs               Static HTML and search metadata generation
+  seo.mjs                       Canonical metadata, JSON-LD and sitemap
 tests/
   content.test.mjs              Content compatibility and normalization
   portfolio.test.mjs            Preferences and project filtering

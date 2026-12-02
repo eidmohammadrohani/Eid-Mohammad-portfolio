@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {LANGUAGE_KEY, THEME_KEY, validatePreference} from "../src/utils/preferences.js";
+import {LANGUAGE_KEY, THEME_KEY, initialPreference, readPreference, validatePreference} from "../src/utils/preferences.js";
 import {filterProjects} from "../src/utils/projects.js";
 import {withBasePath} from "../src/utils/paths.js";
 
@@ -20,6 +20,27 @@ test("invalid saved preferences fall back to dashboard defaults", () => {
   assert.equal(validatePreference(LANGUAGE_KEY, null), null);
   assert.equal(validatePreference(LANGUAGE_KEY, "en"), "en");
   assert.equal(validatePreference(THEME_KEY, "light"), "light");
+});
+
+test("pre-rendered HTML hydrates from defaults before restoring saved visitor choices", () => {
+  const previousWindow = globalThis.window;
+  const previousDocument = globalThis.document;
+  let reads = 0;
+  const root = {dataset: {prerendered: "true"}};
+  try {
+    globalThis.document = {getElementById: () => root};
+    globalThis.window = {localStorage: {getItem: () => { reads++; return "en"; }}};
+    assert.equal(initialPreference(LANGUAGE_KEY), null);
+    assert.equal(reads, 0);
+    assert.equal(readPreference(LANGUAGE_KEY), "en");
+    root.dataset.prerendered = "false";
+    assert.equal(initialPreference(LANGUAGE_KEY), "en");
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
 });
 
 test("project search includes bilingual details and respects category filters", () => {

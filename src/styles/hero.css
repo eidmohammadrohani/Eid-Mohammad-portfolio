@@ -41,6 +41,15 @@
   margin-bottom: 12px;
   color: var(--muted);
 }
+.portfolio .hero-name-latin {
+  margin: -0.5rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
 .portfolio .accent-name {
   color: var(--text);
   font-family: Georgia, "Noto Sans Arabic", serif;

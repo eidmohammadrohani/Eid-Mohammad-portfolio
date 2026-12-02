@@ -35,6 +35,7 @@ The workflow installs dependencies with `npm ci`, runs `npm test`, and builds wi
 
 ```text
 VITE_BASE_PATH=/Eid-Mohammad-portfolio/
+VITE_SITE_URL=https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/
 VITE_STATIC_SITE=true
 ```
 
@@ -49,7 +50,31 @@ To update the public version:
 3. Run the tests and build, then commit and push the source changes to `main`.
 4. Check the deployment workflow in GitHub Actions for its result and published URL.
 
-A local dashboard backup can help transfer text into `src/defaults.json`, but review it before committing: every value in this file and every image in `public/` is public. Rebuilding does not automatically publish your local saved content.
+A local dashboard backup can help transfer text into `src/defaults.json`, but review it before committing: every value in this file and every image in `public/` is public. Saving in the dashboard does not update GitHub or GitHub Pages. Publish the intended content and image files through the commit/push workflow above; rebuilding alone does not transfer `.data/` saves.
+
+## Google Search and name discoverability
+
+The static build renders the public portfolio into HTML before deployment. Search metadata uses the English name, Pashto alternate name, introduction and portrait from `src/defaults.json`. The page also shows the English name alongside the Pashto introduction. Keep both names accurate and consistent when updating public content.
+
+The relevant files are:
+
+- `src/entry-server.jsx` renders the public page; `src/main.jsx` hydrates it for browser interactions.
+- `scripts/static-page.mjs` inserts the rendered HTML into the static build.
+- `scripts/seo.mjs` creates the title, description, canonical URL, social preview metadata, `ProfilePage`/`Person` JSON-LD and sitemap.
+- `VITE_SITE_URL` sets the canonical public address. The Pages workflow sets it to this repository's full HTTPS URL, including `/Eid-Mohammad-portfolio/`. Change it if the published address changes.
+
+After deploying a static build with `VITE_SITE_URL` set, the generated sitemap is available at [https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/sitemap.xml](https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/sitemap.xml). It lists the public portfolio URL. Edit the source content or build settings, rather than generated files in `dist/`.
+
+You can optionally use Google Search Console to monitor the site and request indexing:
+
+1. Open [Google Search Console](https://search.google.com/search-console/) and add a **URL-prefix** property for `https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/`, including the final slash. This scopes the property to the project path. See [Google's property instructions](https://support.google.com/webmasters/answer/34592?hl=en).
+2. Select **HTML tag** verification. Copy the complete `google-site-verification` meta tag supplied by your account into the `<head>` of the project's root `index.html`. Commit, push, wait for the Pages deployment, then select **Verify** in Search Console. Keep the tag after verification. The account-specific tag is not included in this project. See [Google's verification instructions](https://support.google.com/webmasters/answer/9008080?hl=en).
+3. In **Sitemaps**, submit the full sitemap URL above. Publishing a sitemap does not submit it to your Search Console account automatically. See [Google's sitemap instructions](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+4. In **URL inspection**, inspect the portfolio's full URL, use **Test live URL** to check access, then **Request indexing** if available. See [Google's URL inspection instructions](https://support.google.com/webmasters/answer/9012289/).
+
+These are account steps for the owner to complete; this repository does not establish that ownership has been verified, a sitemap submitted, or a page indexed. Crawling, indexing and appearing for a name search take time, and neither an indexing request nor a sitemap guarantees inclusion or ranking. See [Google's indexing FAQ](https://developers.google.com/search/help/crawling-index-faq).
+
+A `robots.txt` file is not needed to enable crawling. Google reads it at the host root, `https://eidmohammadrohani.github.io/robots.txt`. A file added to this project would live under `/Eid-Mohammad-portfolio/robots.txt` and cannot control the host-root rules, so this project does not add one. See [Google's robots.txt location rules](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt).
 
 ## Optional build settings
 
@@ -57,6 +82,7 @@ A local dashboard backup can help transfer text into `src/defaults.json`, but re
 
 - `VITE_BASE_PATH=/` is the default for local/server use. Use `/Eid-Mohammad-portfolio/` for this repository's Pages path.
 - `VITE_STATIC_SITE=false` keeps server-backed content loading and the dashboard. Set it to `true` for a static-only public build.
+- `VITE_SITE_URL` is the full HTTPS public address used for canonical metadata and sitemap generation in static builds. For this deployment, use `https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/`.
 
 Vite embeds `VITE_*` values in browser code. Use them only for public build configuration. Keep passwords, session secrets and storage credentials outside these variables.
 
@@ -77,4 +103,6 @@ The full hosted version needs a compatible Cloudflare Worker deployment, an R2 `
 - د خپل کمپیوټر پورتفولیو لپاره `npm.cmd ci` او بیا `npm.cmd run dev` وچلوه؛ داشبورډ په `/admin` کې خلاصېږي.
 - د GitHub Pages عامه معلومات په `src/defaults.json` کې بدل کړه او هغه انځورونه چې خپروې په `public/` کې واچوه.
 - په GitHub Pages کې داشبورډ او د خپل کمپیوټر خوندي معلومات نه چلېږي. د داشبورډ بدلونونه په خپله GitHub ته نه استول کېږي.
+- د عامې پاڼې د تازه کولو لپاره ټاکلي معلومات `src/defaults.json` ته او خپرېدونکي انځورونه `public/` ته یوسه؛ بیا یې commit او push کړه. یوازې د داشبورډ **خوندي کول** عامه پاڼه نه بدلوي.
+- په ګوګل کې د نوم د موندلو لپاره پاڼه د لټون اړوند معلومات او sitemap جوړوي. د Google Search Console تایید ستا د حساب ځانګړي ټګ ته اړتیا لري؛ پورته مرحلې تعقیب کړه. په ګوګل کې سمدستي ښکاره کېدل یا لومړی مقام تضمین نه دی.
 - د `.data/` فولډر او `.env` فایل شخصي بیک‌اپ وساته. دا فایلونه په GitHub کې مه خپروه.

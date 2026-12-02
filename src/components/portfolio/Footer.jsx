@@ -75,7 +75,7 @@ export default function Footer({ t, profile, fullName, socials, showAvailability
           </div>
         )}
         <div className="footer-bottom">
-          <p className="footer-copyright">
+          <p className="footer-copyright" suppressHydrationWarning>
             © {new Date().getFullYear()} {fullName}
           </p>
           <p className="footer-note">{t.footer}</p>

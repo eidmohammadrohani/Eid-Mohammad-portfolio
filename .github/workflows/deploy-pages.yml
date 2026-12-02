@@ -39,6 +39,7 @@ jobs:
       - name: Build portfolio
         env:
           VITE_BASE_PATH: /Eid-Mohammad-portfolio/
+          VITE_SITE_URL: https://eidmohammadrohani.github.io/Eid-Mohammad-portfolio/
           VITE_STATIC_SITE: "true"
         run: npm run build
 

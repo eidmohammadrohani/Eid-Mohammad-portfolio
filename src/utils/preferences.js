@@ -11,17 +11,24 @@ export function validatePreference(key, value) {
 }
 
 export function readPreference(key) {
+  if (typeof window === "undefined") return null;
   try {
-    return validatePreference(key, localStorage.getItem(key));
+    return validatePreference(key, window.localStorage.getItem(key));
   } catch {
     return null;
   }
 }
 
+export function initialPreference(key) {
+  // The first browser render must match the generated HTML before applying choices.
+  if (globalThis.document?.getElementById("root")?.dataset.prerendered === "true") return null;
+  return readPreference(key);
+}
+
 export function savePreference(key, value) {
-  if (!validatePreference(key, value)) return;
+  if (typeof window === "undefined" || !validatePreference(key, value)) return;
   try {
-    localStorage.setItem(key, value);
+    window.localStorage.setItem(key, value);
   } catch {
     // The current visit still works when browser storage is unavailable.
   }

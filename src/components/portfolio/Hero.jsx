@@ -2,7 +2,7 @@ import React from "react";
 import Glyph from "../Glyph.jsx";
 import { sitePath } from "../../config/site.js";
 
-export default function Hero({ t, profile, fullName, socials, showAvailability }) {
+export default function Hero({ t, profile, fullName, englishName, lang, socials, showAvailability }) {
   return (
     <>
       <section className="hero section-wrap" id="home">
@@ -17,6 +17,7 @@ export default function Hero({ t, profile, fullName, socials, showAvailability }
             <br />
             <span className="accent-name">{t.surname}</span>
           </h1>
+          {lang === "ps" && <p className="hero-name-latin" lang="en" dir="ltr">{englishName}</p>}
           <h2>{t.hero}</h2>
           <p className="hero-intro">{t.intro}</p>
           <div className="hero-actions">
