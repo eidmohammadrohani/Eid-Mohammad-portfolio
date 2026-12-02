@@ -1,0 +1,40 @@
+/* Technology groups and skill labels. */
+.portfolio .skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.portfolio .skill-group {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.portfolio .skill-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 9px;
+}
+.portfolio .skill-group > h3 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  margin: 22px 0 17px;
+}
+.portfolio .skill-items {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.portfolio .skill-items > span {
+  font-size: 10px;
+  line-height: 1.7;
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  border-radius: 4px;
+  color: var(--muted);
+}

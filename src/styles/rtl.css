@@ -1,0 +1,48 @@
+/* Pashto typography and right-to-left adjustments. */
+[dir="rtl"] .portfolio {
+  font-family: "Noto Sans Arabic", Manrope, sans-serif;
+}
+[dir="rtl"] .portfolio h1,
+[dir="rtl"] .portfolio h2,
+[dir="rtl"] .portfolio h3,
+[dir="rtl"] .portfolio .section-label,
+[dir="rtl"] .portfolio .eyebrow,
+[dir="rtl"] .portfolio .timeline > h3,
+[dir="rtl"] .portfolio .project-category {
+  letter-spacing: 0;
+}
+[dir="rtl"] .portfolio .hero h1 {
+  font-size: clamp(46px, 4.7vw, 65px);
+  line-height: 1.55;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+[dir="rtl"] .portfolio .hero-greeting {
+  font-size: 19px;
+  line-height: 1.9;
+  margin-bottom: 4px;
+}
+[dir="rtl"] .portfolio .hero h2 {
+  line-height: 1.85;
+  font-size: 21px;
+}
+[dir="rtl"] .portfolio .hero-intro {
+  line-height: 2.1;
+}
+[dir="rtl"] .portfolio .section-heading h2,
+[dir="rtl"] .portfolio .about-copy > h2 {
+  line-height: 1.65;
+  font-size: 35px;
+}
+[dir="rtl"] .portfolio .project-copy > h3,
+[dir="rtl"] .portfolio .art-title > h3 {
+  font-family: Manrope, "Noto Sans Arabic", sans-serif;
+}
+[dir="rtl"] .portfolio .contact-lead > h2 {
+  font-size: 37px;
+  line-height: 1.7;
+}
+[dir="rtl"] .portfolio .contact-links b {
+  direction: ltr;
+  text-align: right;
+}

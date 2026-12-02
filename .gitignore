@@ -1,9 +1,8 @@
-node_modules
-dist
+node_modules/
+dist/
+.openai/local/
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+.data/
 *.log
-.DS_Store
-.vscode/*
-!.vscode/extensions.json

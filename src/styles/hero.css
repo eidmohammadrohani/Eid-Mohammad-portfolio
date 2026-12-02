@@ -1,0 +1,125 @@
+/* Introduction, hero actions and social links. Portrait and reveal motion live in motion.css. */
+.portfolio .hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 80px;
+  padding-top: 78px;
+  padding-bottom: 66px;
+}
+.portfolio .eyebrow {
+  font-size: 10px;
+  line-height: 1.9;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 25px;
+}
+.portfolio .line-mark {
+  display: inline-block;
+  width: 27px;
+  height: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.portfolio .hero h1 {
+  font-size: clamp(48px, 5.6vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -3.5px;
+  font-weight: 750;
+  margin: 0 0 21px;
+}
+.portfolio .hero-greeting {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.portfolio .accent-name {
+  color: var(--text);
+  font-family: Georgia, "Noto Sans Arabic", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.portfolio .hero h2 {
+  max-width: 460px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.5px;
+  margin: 0 0 15px;
+}
+.portfolio .hero-intro {
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--muted);
+  max-width: 450px;
+  margin: 0;
+}
+.portfolio .hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.portfolio .hero-socials {
+  display: flex;
+  gap: 21px;
+  align-items: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.portfolio .hero-socials > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.portfolio .hero-socials > a:hover {
+  color: var(--accent);
+}
+.portfolio .social-initial {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-family: Manrope, sans-serif;
+  font-size: 11px;
+}
+.portfolio .hero-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 21px;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.portfolio .hero-foot > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.portfolio .hero-foot > span:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.portfolio .hero-foot > a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 9px;
+}

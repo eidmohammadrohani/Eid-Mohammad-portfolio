@@ -1,0 +1,86 @@
+/* Biography, education and experience timeline. */
+.portfolio .about-section {
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+}
+.portfolio .about-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 95px;
+}
+.portfolio .about-copy > h2 {
+  margin-bottom: 24px;
+  max-width: 450px;
+}
+.portfolio .about-copy > p {
+  font-size: 12px;
+  line-height: 2.05;
+  color: var(--muted);
+  margin: 0 0 17px;
+  max-width: 500px;
+}
+.portfolio .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 19px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 7px;
+  margin-top: 13px;
+}
+.portfolio .timeline {
+  padding-inline-start: 35px;
+  border-inline-start: 1px solid var(--line);
+}
+.portfolio .timeline > h3 {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 4px 0 25px;
+  color: var(--muted);
+}
+.portfolio .timeline-entry {
+  display: flex;
+  gap: 17px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+.portfolio .timeline-entry:last-child {
+  margin-bottom: 0;
+}
+.portfolio .timeline-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--surface);
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+.portfolio .timeline-entry h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 7px;
+  line-height: 1.65;
+}
+.portfolio .timeline-entry p {
+  font-size: 11px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0;
+}
+.portfolio .timeline-entry div > span {
+  display: block;
+  font-size: 9px;
+  line-height: 1.8;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.portfolio .timeline > .experience-label {
+  margin-top: 30px;
+}

@@ -1,0 +1,115 @@
+/* Shared portfolio layout, buttons, section headings and status messages. */
+.portfolio {
+  overflow: clip;
+}
+.portfolio .section-wrap {
+  width: min(1180px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.portfolio .section-space {
+  padding-block: 90px;
+}
+.portfolio .skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 20px;
+  background: var(--accent);
+  color: var(--page);
+  padding: 12px 20px;
+  z-index: 100;
+}
+.portfolio .skip-link:focus {
+  top: 12px;
+}
+.portfolio .brand-mark {
+  font-family: Manrope, sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  display: inline-flex;
+  line-height: 1;
+}
+.portfolio .brand-mark > span {
+  color: var(--accent);
+  font-size: 37px;
+  line-height: 0.6;
+}
+.portfolio .load-warning {
+  max-width: 1180px;
+  margin: 20px auto 0;
+  padding: 12px 20px;
+  background: #c9c9c925;
+  font-size: 12px;
+  border: 1px solid #b4b4b455;
+  border-radius: 6px;
+}
+
+.portfolio .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  min-height: 45px;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+.portfolio .button:hover {
+  transform: translateY(-2px);
+}
+.portfolio .button-primary {
+  background: var(--accent);
+  color: var(--page);
+  border: 1px solid var(--accent);
+}
+.portfolio .button-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.portfolio .button-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.portfolio .button-outline:hover {
+  background: var(--soft);
+  border-color: var(--muted);
+}
+
+.portfolio .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 55px;
+  margin-bottom: 33px;
+}
+.portfolio .section-label {
+  display: block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+.portfolio .section-heading h2,
+.portfolio .about-copy > h2 {
+  font-size: clamp(30px, 3.3vw, 43px);
+  letter-spacing: -1.8px;
+  line-height: 1.3;
+  font-weight: 650;
+  margin: 12px 0 0;
+}
+.portfolio .section-heading > p {
+  max-width: 330px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 0 0 2px;
+}

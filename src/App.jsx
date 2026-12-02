@@ -1,33 +1,46 @@
-import Navbar from './components/Navbar.jsx'
-import Footer from './components/Footer.jsx'
-import Hero from './sections/Hero.jsx'
-import About from './sections/About.jsx'
-import Skills from './sections/Skills.jsx'
-import Projects from './sections/Projects.jsx'
-import Education from './sections/Education.jsx'
-import Learning from './sections/Learning.jsx'
-import Contact from './sections/Contact.jsx'
-import { useTheme } from './hooks/useTheme.js'
+import React, {useEffect, useRef} from "react";
+import Header from "./components/portfolio/Header.jsx";
+import Hero from "./components/portfolio/Hero.jsx";
+import Projects from "./components/portfolio/Projects.jsx";
+import About from "./components/portfolio/About.jsx";
+import Skills from "./components/portfolio/Skills.jsx";
+import Contact from "./components/portfolio/Contact.jsx";
+import Footer from "./components/portfolio/Footer.jsx";
+import {usePortfolioContent} from "./hooks/usePortfolioContent.js";
+import {usePortfolioPreferences} from "./hooks/usePortfolioPreferences.js";
+import {useReveal} from "./hooks/useReveal.js";
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme()
+  const {content, loadError} = usePortfolioContent();
+  const {lang, theme, setLanguage, setTheme} = usePortfolioPreferences(content.settings);
+  const portfolioRoot = useRef(null);
+  const t = content.words[lang];
+  const fullName = `${t.name} ${t.surname}`.replace(/[.۔]$/, "");
+  const projects = content.projects.filter((project) => project.visible !== false);
+  const socials = content.socials.filter((social) => social.url);
+  const {profile, settings} = content;
+
+  useReveal(portfolioRoot, [content, lang]);
+  useEffect(() => {
+    document.title = `${fullName} — ${t.hero}`;
+  }, [fullName, t.hero]);
 
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main id="main">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Education />
-        <Learning />
-        <Contact />
+    <div className="portfolio" ref={portfolioRoot}>
+      <a className="skip-link" href="#main-content">{t.skipContent}</a>
+      <Header t={t} fullName={fullName} lang={lang} theme={theme}
+        onLanguageChange={setLanguage} onThemeChange={setTheme} />
+      <main id="main-content">
+        {loadError && <div className="load-warning" role="status">{t.loadWarning}</div>}
+        <Hero t={t} profile={profile} fullName={fullName} socials={socials}
+          showAvailability={settings.showAvailability} />
+        <Projects t={t} projects={projects} lang={lang} />
+        <About t={t} profile={profile} />
+        <Skills t={t} profile={profile} />
+        <Contact t={t} profile={profile} socials={socials} />
       </main>
-      <Footer />
-    </>
-  )
+      <Footer t={t} profile={profile} fullName={fullName} socials={socials}
+        showAvailability={settings.showAvailability} />
+    </div>
+  );
 }
